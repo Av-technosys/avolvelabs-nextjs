@@ -1,1 +1,1 @@
-export { default } from "@/components/admin/blogs/BlogSkeleton";
+export { default } from "@/components/admin/DashboardSkeleton";

@@ -61,6 +61,7 @@ export async function saveBlogAction(data: FormData): Promise<MutationResult<{ i
     } else {
       await db.insert(blogs).values({ id: blogId, ...fields, mainBannerImage: banner! });
     }
+    revalidatePath("/admin");
     revalidatePath("/admin/blogs");
     revalidatePath("/blogs", "layout");
     revalidatePath("/");
@@ -89,6 +90,7 @@ export async function deleteBlogAction(id: string): Promise<MutationResult> {
   if (typeof id !== "string" || !id || id.length > 200) return { success: false, message: "Invalid blog reference." };
   try {
     await db.delete(blogs).where(eq(blogs.id, id));
+    revalidatePath("/admin");
     revalidatePath("/admin/blogs");
     revalidatePath("/blogs", "layout");
     revalidatePath("/");
@@ -109,6 +111,7 @@ export async function saveCategoryAction(data: FormData): Promise<MutationResult
       const changed = await db.update(blogCategories).set({ name, slug, updatedAt: new Date() }).where(eq(blogCategories.id, id)).returning({ id: blogCategories.id });
       if (!changed.length) return { success: false, message: "This category no longer exists. Refresh the page." };
     } else await db.insert(blogCategories).values({ id: randomUUID(), name, slug });
+    revalidatePath("/admin");
     revalidatePath("/admin/blogs");
     revalidatePath("/blogs", "layout");
     revalidatePath("/");
@@ -121,6 +124,7 @@ export async function deleteCategoryAction(id: string): Promise<MutationResult> 
   if (typeof id !== "string" || !id || id.length > 200) return { success: false, message: "Invalid category reference." };
   try {
     await db.delete(blogCategories).where(eq(blogCategories.id, id));
+    revalidatePath("/admin");
     revalidatePath("/admin/blogs");
     revalidatePath("/blogs", "layout");
     revalidatePath("/");

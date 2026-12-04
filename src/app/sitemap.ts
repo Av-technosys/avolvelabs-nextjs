@@ -1,11 +1,12 @@
 import { MetadataRoute } from "next";
+import { getPublishedCaseStudyLinks } from "@/lib/db/public-case-studies";
 import { getPublishedBlogLinks } from "@/lib/db/public-blogs";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://avolvelabs.com";
-  const articles = await getPublishedBlogLinks();
+  const [articles, studies] = await Promise.all([getPublishedBlogLinks(), getPublishedCaseStudyLinks()]);
 
   return [
     { url: `${baseUrl}/blogs`, changeFrequency: "weekly", priority: 0.7 },
@@ -34,36 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    {
-      url: `${baseUrl}/case-studies/r-one-power-solutions`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/case-studies/toshcon-zoho-erp-manufacturing`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/case-studies/morzze-connected-customer-experience-zoho-one`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/case-studies/toshcon-zoho-one-transformation`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/case-studies/roop-shree-bandhej-zoho-one`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+    ...studies.map(study => ({ url: `${baseUrl}/case-studies/${study.slug}`, lastModified: study.updatedAt, changeFrequency: "monthly" as const, priority: 0.7 })),
     {
       url: `${baseUrl}/services/crm-strategy-implementation`,
       lastModified: new Date(),

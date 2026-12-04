@@ -8,6 +8,27 @@
       "when": 1795504377691,
       "tag": "0000_solid_songbird",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795585540293,
+      "tag": "0001_little_titanium_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795589701900,
+      "tag": "0002_great_thundra",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795591570157,
+      "tag": "0003_fluffy_puck",
+      "breakpoints": true
     }
   ]
 }

@@ -30,24 +30,24 @@ const Header = () => {
   const pathname = usePathname();
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 bg-transparent px-4">
-      <div className="pointer-events-auto mx-auto flex h-[66px] w-full max-w-[1240px] items-center justify-between rounded-[26px] border border-white/85 bg-[#F0F8FF]/90 px-5 shadow-[0_14px_34px_rgba(10, 54, 157,0.08),inset_0_1px_0_rgba(255,255,255,0.96)] backdrop-blur-md md:h-[76px] md:rounded-[28px] md:px-7">
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 bg-transparent px-4 lg:top-4">
+      <div className="pointer-events-auto mx-auto flex h-[60px] w-full max-w-[1240px] items-center justify-between gap-5 rounded-[22px] border border-white/85 bg-[#F0F8FF]/90 px-4 shadow-[0_14px_34px_rgba(10,54,157,0.08),inset_0_1px_0_rgba(255,255,255,0.96)] backdrop-blur-md lg:h-[68px] lg:px-6">
         <Link
           href="/"
-          className="font-sans text-2xl font-bold text-[#0a369d] md:text-3xl"
+          className="shrink-0"
         >
           <Image
             src="https://ik.imagekit.io/1vzspuubh/avolvelabslogo.webp"
             alt="Avolve Labs Logo"
-            className="h-8 md:h-12 w-auto object-contain"
+            className="h-8 w-auto object-contain lg:h-10"
             height={96}
             width={192}
             unoptimized
           />
         </Link>
 
-        <div className="hidden w-full items-center lg:flex">
-          <nav className="mx-auto flex items-center gap-4 rounded-full border border-white/75 bg-white/65 px-5 py-3 text-sm font-semibold text-slate-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md lg:gap-5 xl:gap-8">
+        <div className="hidden min-w-0 flex-1 items-center gap-5 lg:flex">
+          <nav aria-label="Main navigation" className="mx-auto flex shrink-0 items-center gap-5 whitespace-nowrap rounded-full border border-white/75 bg-white/65 px-5 py-2.5 text-[13px] font-semibold text-slate-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md xl:gap-7">
             <Link href="/" className={`transition-colors hover:text-[#0a369d] ${pathname === "/" ? "text-[#0a369d]" : ""}`}>Home</Link>
             <Link href="/about" className={`transition-colors hover:text-[#0a369d] ${pathname === "/about" ? "text-[#0a369d]" : ""}`}>About</Link>
 
@@ -94,7 +94,7 @@ const Header = () => {
             <Link href="/blogs" aria-current={pathname.startsWith("/blogs") ? "page" : undefined} className={`transition-colors hover:text-[#0a369d] ${pathname.startsWith("/blogs") ? "text-[#0a369d]" : ""}`}>Blogs</Link>
           </nav>
 
-          <div className="flex items-center gap-6">
+          <div className="flex shrink-0 items-center">
             <Link href="/contact">
               <Button className="cursor-pointer rounded-full border border-white/80 bg-[linear-gradient(135deg,#124ce8,#0a369d_56%,#6781ff)] px-6 py-5 text-sm font-bold !text-white shadow-[0_12px_24px_rgba(10, 54, 157,0.18),inset_0_1px_0_rgba(255,255,255,0.68),inset_0_-8px_18px_rgba(2,13,75,0.14)] backdrop-blur transition hover:border-white hover:shadow-[0_16px_32px_rgba(10, 54, 157,0.22),0_0_0_4px_rgba(64,93,243,0.08),inset_0_1px_0_rgba(255,255,255,0.72)]">
                 Let&apos;s Talk
@@ -103,7 +103,7 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="lg:hidden">
+        <div className="shrink-0 lg:hidden">
           <Sheet open={openSheet} onOpenChange={setOpenSheet}>
             <SheetTrigger asChild>
               <button
@@ -117,7 +117,7 @@ const Header = () => {
 
             <SheetContent
               side="left"
-              className="w-[85%] border-r border-white/80 bg-[#F0F8FF]/95 px-0 text-slate-900 backdrop-blur-xl"
+              className="w-[85%] max-w-[340px] overflow-y-auto sm:max-w-[340px] border-r border-white/80 bg-[#F0F8FF]/95 px-0 text-slate-900 backdrop-blur-xl"
             >
               <SheetHeader className="px-6 pb-8 pt-6 flex items-start">
                 <SheetTitle>
@@ -126,7 +126,7 @@ const Header = () => {
                     alt="Avolve Labs Logo"
                     width={160}
                     height={40}
-                    className="h-[30px] md:h-11 w-auto object-contain"
+                    className="h-8 w-auto object-contain"
                     priority
                     unoptimized
                   />
