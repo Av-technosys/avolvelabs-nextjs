@@ -12,7 +12,7 @@ import BlogContentFrame from "@/components/blogs/article/BlogContentFrame";
 import { BlogSpacing } from "./editor-commands";
 import BlogEditorToolbar from "./BlogEditorToolbar";
 
-export default function BlogEditor({ id, value, onChange, disabled, error }: { id: string; value: string; onChange: (html: string) => void; disabled: boolean; error?: string }) {
+export default function BlogEditor({ id, value, onChange, disabled, error, titleLabel = "blog" }: { id: string; value: string; onChange: (html: string) => void; disabled: boolean; error?: string; titleLabel?: string }) {
   const panelId = useId();
   const [mode, setMode] = useState<"edit" | "preview">("edit");
   const [preview, setPreview] = useState("");
@@ -52,7 +52,7 @@ export default function BlogEditor({ id, value, onChange, disabled, error }: { i
 
   return <div className="min-w-0">
     <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-      <p className="text-xs leading-5 text-muted-foreground">The blog title is H1. Use H2 for sections and H3–H4 for subsections.</p>
+      <p className="text-xs leading-5 text-muted-foreground">The {titleLabel} title is H1. Use H2 for sections and H3–H4 for subsections.</p>
       <div role="group" aria-label="Content view" className="inline-flex gap-1 rounded-lg bg-muted p-1">
         <button type="button" disabled={disabled || previewBusy} aria-pressed={mode === "edit"} aria-controls={`${panelId}-editor`} onClick={() => setMode("edit")} className={`inline-flex min-h-8 items-center gap-1.5 rounded-md px-3 text-xs font-semibold ${mode === "edit" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"}`}><Pencil size={13} aria-hidden="true" />Edit</button>
         <button type="button" disabled={disabled || previewBusy} aria-pressed={mode === "preview"} aria-controls={`${panelId}-preview`} onClick={showPreview} className={`inline-flex min-h-8 items-center gap-1.5 rounded-md px-3 text-xs font-semibold ${mode === "preview" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"}`}>{previewBusy ? <LoaderCircle size={13} aria-hidden="true" className="animate-spin" /> : <Eye size={13} aria-hidden="true" />}Preview</button>

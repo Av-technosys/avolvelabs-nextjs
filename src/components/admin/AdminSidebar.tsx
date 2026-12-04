@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logoutAction } from "@/helpers/admin/auth-actions";
-import { LogOut, Newspaper, UserRound } from "lucide-react";
+import { LayoutDashboard, BriefcaseBusiness, LogOut, Newspaper, UserRound } from "lucide-react";
 
 const navigation = [
+  { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Blogs", href: "/admin/blogs", icon: Newspaper },
+  { label: "Case studies", href: "/admin/case-studies", icon: BriefcaseBusiness },
 ];
 
 export default function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {

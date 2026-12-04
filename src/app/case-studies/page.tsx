@@ -1,4 +1,7 @@
+import { getPublishedCaseStudies } from "@/lib/db/public-case-studies";
 import CaseStudiesClient from "./CaseStudiesClient";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Customer Relationship Management Case Studies | AvolveLabs",
@@ -8,6 +11,6 @@ export const metadata = {
   }
 }
 
-export default function CaseStudiesPage() {
-  return <CaseStudiesClient />;
+export default async function CaseStudiesPage() {
+  return <CaseStudiesClient cards={await getPublishedCaseStudies()} />;
 }

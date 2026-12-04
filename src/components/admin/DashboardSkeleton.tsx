@@ -1,0 +1,3 @@
+export default function DashboardSkeleton() {
+  return <div aria-busy="true" aria-label="Loading dashboard"><h1 className="text-2xl font-bold text-primary sm:text-3xl">Dashboard</h1><p className="mt-3 text-sm text-muted-foreground">An overview of your articles and client stories.</p><div aria-hidden="true" className="mt-7 grid gap-5 motion-safe:animate-pulse lg:grid-cols-2"><div className="h-64 rounded-2xl border border-border bg-card" /><div className="h-64 rounded-2xl border border-border bg-card" /><div className="h-80 rounded-2xl border border-border bg-card lg:col-span-2" /></div></div>;
+}
