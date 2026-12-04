@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   
   reactCompiler: true,
+  outputFileTracingIncludes: {
+    "/*": ["./node_modules/sharp/**/*", "./node_modules/@img/sharp-*/**/*"],
+  },
   experimental: {
     serverActions: { bodySizeLimit: "2mb" },
   },

@@ -1,6 +1,5 @@
 import "server-only";
 
-import sharp from "sharp";
 import { BANNER_MIME_TYPES, MAX_BANNER_UPLOAD_BYTES, MAX_COMPRESSED_BANNER_BYTES, MAX_STORED_BANNER_BYTES } from "@/lib/images/banner";
 
 function imageType(buffer: Buffer) {
@@ -17,6 +16,7 @@ export async function encodeBannerImage(file: File) {
   const buffer = Buffer.from(await file.arrayBuffer());
   if (buffer.length > MAX_BANNER_UPLOAD_BYTES || imageType(buffer) !== file.type) return { error: "This file is not a valid supported image." };
   try {
+    const { default: sharp } = await import("sharp");
     for (const [edge, quality] of [[1920, 84], [1920, 72], [1600, 72], [1280, 68], [1024, 64], [800, 60], [640, 56], [400, 50]]) {
       const compressed = await sharp(buffer, { limitInputPixels: 40_000_000, failOn: "warning" }).rotate().resize({ width: edge, height: edge, fit: "inside", withoutEnlargement: true }).webp({ quality, effort: 4 }).toBuffer();
       if (compressed.length <= MAX_COMPRESSED_BANNER_BYTES) return { data: `data:image/webp;base64,${compressed.toString("base64")}` };
