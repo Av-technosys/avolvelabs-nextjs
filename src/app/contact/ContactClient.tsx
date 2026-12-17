@@ -1,25 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   IconPhone,
   IconMail,
   IconMapPin,
-  IconSend,
-  IconLoader2,
-  IconUser,
-  IconBuilding,
-  IconMessage2,
-  IconArrowRight,
-  IconCheck,
-  IconAlertCircle,
 } from "@tabler/icons-react";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
-import { Button } from "@/components/ui/button";
+import { motion } from "motion/react";
+import ContactForm from "./ContactForm";
 import styles from "@/app/pages.module.css";
 
 const offices = [
@@ -61,100 +51,7 @@ const contactItems = [
   },
 ];
 
-type FieldProps = {
-  id: string;
-  label: string;
-  placeholder: string;
-  icon: React.ReactNode;
-  required?: boolean;
-  type?: string;
-};
-
-const Field = ({
-  id,
-  label,
-  placeholder,
-  icon,
-  required,
-  type = "text",
-}: FieldProps) => (
-  <div className="group relative pt-2">
-    <label
-      htmlFor={id}
-      className="text-[11px] font-bold uppercase tracking-wider text-[#526174] transition-colors group-focus-within:text-[#0a369d]"
-    >
-      {label} {required && "*"}
-    </label>
-    <div className="relative mt-2">
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 text-[#526174] transition-colors group-focus-within:text-[#0a369d]">
-        {icon}
-      </div>
-      <Input
-        id={id}
-        name={id}
-        type={type}
-        required={required}
-        placeholder={placeholder}
-        className="h-[40px] rounded-none border-0 border-b border-[#0a369d]/20 bg-transparent px-0 pl-9 text-[15px] font-medium text-[#09111f] shadow-none outline-none transition-all duration-300 placeholder:text-[#526174]/40 focus-visible:border-[#0a369d] focus-visible:ring-0"
-      />
-    </div>
-  </div>
-);
-
 const ContactClient = () => {
-  const reducedMotion = useReducedMotion();
-  const [loading, setLoading] = useState(false);
-
-  const [status, setStatus] = useState<{
-    type: "success" | "error" | null;
-    msg: string;
-  }>({ type: null, msg: "" });
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    setStatus({ type: null, msg: "" });
-
-    try {
-      const data = Object.fromEntries(new FormData(e.currentTarget).entries());
-
-      const response = await fetch("/api/sendmail", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      const contentType = response.headers.get("content-type");
-
-      const result = contentType?.includes("application/json")
-        ? await response.json()
-        : { msg: await response.text() };
-
-      if (response.ok) {
-        setStatus({
-          type: "success",
-          msg: result.msg || "Message sent successfully!",
-        });
-
-        e.currentTarget.reset();
-      } else {
-        setStatus({
-          type: "error",
-          msg: result.msg || "Server returned an error. Please try again.",
-        });
-      }
-    } catch (error) {
-      console.error("Fetch Error:", error);
-
-      setStatus({
-        type: "error",
-        msg: "Could not connect to server. Please check your internet or API route.",
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <main className="bg-[#f0f8ff] text-[#09111f] selection:bg-[#0a369d] selection:text-white">
       {/* Hero Section */}
@@ -235,107 +132,7 @@ const ContactClient = () => {
             </div>
           </div>
 
-          {status.msg && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={`mb-10 flex gap-3 rounded-lg p-4 text-[13px] font-medium ${
-                status.type === "success"
-                  ? "bg-green-100 text-green-800"
-                  : "bg-red-100 text-red-800"
-              }`}
-            >
-              {status.type === "success" ? (
-                <IconCheck size={18} className="mt-0.5" />
-              ) : (
-                <IconAlertCircle size={18} className="mt-0.5" />
-              )}
-              <span>{status.msg}</span>
-            </motion.div>
-          )}
-
-          <form
-            onSubmit={handleSubmit}
-            className="grid gap-x-12 gap-y-10 md:grid-cols-2"
-          >
-            <Field
-              id="name"
-              label="Full Name"
-              placeholder="Enter your name"
-              required
-              icon={<IconUser size={18} />}
-            />
-            <Field
-              id="email"
-              label="Email Address"
-              placeholder="Enter your email"
-              required
-              type="email"
-              icon={<IconMail size={18} />}
-            />
-            <Field
-              id="mobile"
-              label="Phone Number"
-              placeholder="Enter phone number"
-              icon={<IconPhone size={18} />}
-            />
-            <Field
-              id="company"
-              label="Company Name"
-              placeholder="Enter company name"
-              icon={<IconBuilding size={18} />}
-            />
-
-            <div className="md:col-span-2">
-              <Field
-                id="enquiryFor"
-                label="Subject"
-                placeholder="How can we help?"
-                required
-                icon={<IconMessage2 size={18} />}
-              />
-            </div>
-
-            <div className="group relative pt-2 md:col-span-2">
-              <label
-                htmlFor="message"
-                className="text-[11px] font-bold uppercase tracking-wider text-[#526174] transition-colors group-focus-within:text-[#0a369d]"
-              >
-                Message *
-              </label>
-              <Textarea
-                id="message"
-                name="message"
-                required
-                placeholder="Tell us more about your project..."
-                className="mt-3 min-h-[120px] resize-none rounded-none border-0 border-b border-[#0a369d]/20 bg-transparent p-0 text-[15px] font-medium text-[#09111f] shadow-none outline-none transition-all duration-300 placeholder:text-[#526174]/40 focus-visible:border-[#0a369d] focus-visible:ring-0"
-              />
-            </div>
-
-            <div className="mt-6 flex justify-center md:col-span-2">
-              <Button
-                type="submit"
-                disabled={loading}
-                className={styles.btnPrimary}
-              >
-                {loading ? (
-                  <>
-                    <IconLoader2 size={18} className="animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <IconSend size={18} />
-                    Send Message
-                    <IconArrowRight
-                      size={17}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
-                    />
-                  </>
-                )}
-              </Button>
-            </div>
-          </form>
+          <ContactForm />
         </div>
       </section>
 
