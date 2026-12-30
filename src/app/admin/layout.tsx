@@ -5,7 +5,7 @@ import { Toaster } from "sonner";
 import styles from "@/components/admin/admin.module.css";
 
 export const metadata: Metadata = {
-  title: { default: "Admin | Avolve Labs", template: "%s | Avolve Labs Admin" },
+  title: { default: "Admin | AvolveLabs", template: "%s | AvolveLabs Admin" },
   robots: { index: false, follow: false, noarchive: true },
 };
 

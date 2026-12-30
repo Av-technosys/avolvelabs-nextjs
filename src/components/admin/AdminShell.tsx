@@ -29,14 +29,14 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
         <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 sm:px-6 lg:hidden">
-          <div className="flex min-w-0 items-center gap-3"><Image src="https://ik.imagekit.io/1vzspuubh/avolvelabslogo.webp" alt="" width={48} height={38} className="h-auto w-11 shrink-0" /><div className="min-w-0"><p className="truncate text-sm font-bold text-primary">Avolve Labs</p><p className="mt-0.5 text-[11px] text-muted-foreground">Admin panel</p></div></div>
+          <div className="flex min-w-0 items-center gap-3"><Image src="https://ik.imagekit.io/1vzspuubh/avolvelabslogo.webp" alt="" width={48} height={38} className="h-auto w-11 shrink-0" /><div className="min-w-0"><p className="truncate text-sm font-bold text-primary">AvolveLabs</p><p className="mt-0.5 text-[11px] text-muted-foreground">Admin panel</p></div></div>
           <Dialog.Trigger aria-label="Open admin menu" className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border text-primary hover:bg-secondary"><Menu size={22} /></Dialog.Trigger>
         </header>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/35 lg:hidden" />
           <Dialog.Content className={styles.theme + " fixed inset-y-0 left-0 z-50 w-[min(320px,calc(100vw_-_32px))] overflow-hidden bg-card shadow-xl outline-none lg:hidden"}>
             <Dialog.Title className="sr-only">Admin navigation</Dialog.Title>
-            <Dialog.Description className="sr-only">Manage Avolve Labs articles.</Dialog.Description>
+            <Dialog.Description className="sr-only">Manage AvolveLabs articles.</Dialog.Description>
             <AdminSidebar onNavigate={() => setMenuOpen(false)} />
             <Dialog.Close aria-label="Close admin menu" className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary"><X size={18} /></Dialog.Close>
           </Dialog.Content>

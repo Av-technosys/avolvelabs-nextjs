@@ -52,7 +52,7 @@ const ManageAvolvePath = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className={styles.sectionDesc} style={{ margin: "20px auto 0" }}
         >
-          Getting started with Avolve Labs is a seamless, four-step process:
+          Getting started with AvolveLabs is a seamless, four-step process:
         </motion.p>
       </div>
 

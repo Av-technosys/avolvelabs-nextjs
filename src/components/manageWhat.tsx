@@ -29,7 +29,7 @@ const ManageWhat = () => {
               </span>
 
               <p className={styles.sectionDesc}>
-                Salesforce is the engine of your enterprise, but maintaining it shouldn&apos;t be a full time distraction for your leadership. At Avolve Labs, we provide the technical expertise and strategic foresight required to transform a clunky database into a high-performance growth engine.
+                Salesforce is the engine of your enterprise, but maintaining it shouldn&apos;t be a full time distraction for your leadership. At AvolveLabs, we provide the technical expertise and strategic foresight required to transform a clunky database into a high-performance growth engine.
 
                 <br />
                 <br />

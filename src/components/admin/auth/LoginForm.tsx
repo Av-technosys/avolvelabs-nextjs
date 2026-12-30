@@ -20,9 +20,9 @@ export default function LoginForm() {
     <div className="w-full max-w-[460px]">
       <Link href="/" className="mb-8 inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"><ArrowLeft size={15} />Back to website</Link>
       <section aria-labelledby="login-heading" className="rounded-3xl border border-border bg-card p-5 shadow-[0_16px_60px_#0b3d9108] sm:p-10">
-        <div className="mb-9 flex items-center gap-3"><Image src="https://ik.imagekit.io/1vzspuubh/avolvelabslogo.webp" alt="Avolve Labs" width={64} height={48} className="h-auto w-14" /><div><p className="text-sm font-bold tracking-tight text-primary">Avolve Labs</p><p className="mt-1 text-xs text-muted-foreground">Administration</p></div></div>
+        <div className="mb-9 flex items-center gap-3"><Image src="https://ik.imagekit.io/1vzspuubh/avolvelabslogo.webp" alt="AvolveLabs" width={64} height={48} className="h-auto w-14" /><div><p className="text-sm font-bold tracking-tight text-primary">AvolveLabs</p><p className="mt-1 text-xs text-muted-foreground">Administration</p></div></div>
         <h1 id="login-heading" className="text-3xl font-bold tracking-[-1px] text-primary">Welcome back.</h1>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">Sign in to the Avolve Labs editorial workspace.</p>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">Sign in to the AvolveLabs editorial workspace.</p>
         <form noValidate action={action} className="mt-8 space-y-5">
           <fieldset disabled={pending} className="space-y-5">
             <legend className="sr-only">Admin sign-in</legend>
@@ -33,7 +33,7 @@ export default function LoginForm() {
           </fieldset>
         </form>
       </section>
-      <p className="mt-6 text-center text-xs text-muted-foreground">For authorised Avolve Labs administrators only</p>
+      <p className="mt-6 text-center text-xs text-muted-foreground">For authorised AvolveLabs administrators only</p>
     </div>
   </main>;
 }

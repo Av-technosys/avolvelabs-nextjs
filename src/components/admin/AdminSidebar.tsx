@@ -17,8 +17,8 @@ export default function AdminSidebar({ onNavigate }: { onNavigate?: () => void }
 
   return <aside aria-label="Admin sidebar" className="flex h-full w-full shrink-0 flex-col overflow-hidden border-r border-border bg-card lg:w-60 xl:w-64">
     <div className="flex min-h-20 shrink-0 items-center justify-start gap-3 border-b border-border/60 px-5 pr-8">
-      <Image src="https://ik.imagekit.io/1vzspuubh/avolvelabslogo.webp" alt="Avolve Labs" width={54} height={42} className="h-auto w-12 shrink-0" />
-      <div className="block"><p className="text-sm font-bold leading-5 text-primary">Avolve Labs</p><p className="mt-1 text-xs text-muted-foreground">Admin panel</p></div>
+      <Image src="https://ik.imagekit.io/1vzspuubh/avolvelabslogo.webp" alt="AvolveLabs" width={54} height={42} className="h-auto w-12 shrink-0" />
+      <div className="block"><p className="text-sm font-bold leading-5 text-primary">AvolveLabs</p><p className="mt-1 text-xs text-muted-foreground">Admin panel</p></div>
     </div>
     <nav aria-label="Admin navigation" className="space-y-1 px-3 py-5">
       {navigation.map(({ label, href, icon: Icon }) => {

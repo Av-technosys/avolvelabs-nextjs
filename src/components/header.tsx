@@ -38,7 +38,7 @@ const Header = () => {
         >
           <Image
             src="https://ik.imagekit.io/1vzspuubh/avolvelabslogo.webp"
-            alt="Avolve Labs Logo"
+            alt="AvolveLabs Logo"
             className="h-8 w-auto object-contain lg:h-10"
             height={96}
             width={192}
@@ -123,7 +123,7 @@ const Header = () => {
                 <SheetTitle>
                   <Image
                     src="https://ik.imagekit.io/1vzspuubh/avolvelabslogo.webp"
-                    alt="Avolve Labs Logo"
+                    alt="AvolveLabs Logo"
                     width={160}
                     height={40}
                     className="h-8 w-auto object-contain"

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `https://avolvelabs.com/case-studies/${study.slug}`;
   const image = `https://avolvelabs.com${study.image}`;
   return { title, description, alternates: { canonical: url },
-    openGraph: { title, description, url, type: "article", siteName: "Avolve Labs", images: [{ url: image, alt: study.title }], publishedTime: study.createdAt.toISOString(), modifiedTime: study.updatedAt.toISOString() },
+    openGraph: { title, description, url, type: "article", siteName: "AvolveLabs", images: [{ url: image, alt: study.title }], publishedTime: study.createdAt.toISOString(), modifiedTime: study.updatedAt.toISOString() },
     twitter: { card: "summary_large_image", title, description, images: [image] } };
 }
 

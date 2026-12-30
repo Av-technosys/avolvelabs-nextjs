@@ -5,10 +5,10 @@ import { getPublishedBlogs, getPublishedCategories } from "@/lib/db/public-blogs
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Blogs | Avolve Labs",
+  title: "Blogs | AvolveLabs",
   description: "Practical perspectives on CRM, business automation and building connected systems that help your business grow.",
   alternates: { canonical: "https://avolvelabs.com/blogs" },
-  openGraph: { title: "Blogs | Avolve Labs", description: "Practical perspectives on CRM, business automation and connected systems.", url: "https://avolvelabs.com/blogs", type: "website" },
+  openGraph: { title: "Blogs | AvolveLabs", description: "Practical perspectives on CRM, business automation and connected systems.", url: "https://avolvelabs.com/blogs", type: "website" },
 };
 
 export default async function BlogsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

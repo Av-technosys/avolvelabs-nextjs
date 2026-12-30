@@ -36,7 +36,7 @@ const ComparisonSection = () => {
           <h2 className={styles.sectionTitle}>
             The Comparison: <br />
             <span className={styles.sectionAccent}>
-              Avolve Labs vs. In House Hiring
+              AvolveLabs vs. In House Hiring
             </span>
           </h2>
           <p className={styles.sectionDesc} style={{ margin: "20px auto 0" }}>
@@ -56,7 +56,7 @@ const ComparisonSection = () => {
             </span>
           </div>
           <h3 className="font-playfair text-[22px] text-[#0a369d] font-bold flex items-center gap-2">
-            <Zap className="fill-[#0a369d] text-[#0a369d] w-5 h-5" /> Avolve Labs
+            <Zap className="fill-[#0a369d] text-[#0a369d] w-5 h-5" /> AvolveLabs
           </h3>
         </div>
 
@@ -85,10 +85,10 @@ const ComparisonSection = () => {
                 </span>
               </div>
 
-              {/* Avolve Labs */}
+              {/* AvolveLabs */}
               <div className="text-center md:text-left order-3 md:order-3 bg-[#0a369d]/[0.03] rounded-2xl p-5 md:p-0 md:bg-transparent md:pl-4">
                 <p className="text-xs font-bold text-[#0a369d] uppercase tracking-wider mb-2 md:hidden flex items-center justify-center gap-1">
-                  <Zap className="fill-[#0a369d] w-3 h-3" /> Avolve Labs
+                  <Zap className="fill-[#0a369d] w-3 h-3" /> AvolveLabs
                 </p>
                 <div className="flex items-center justify-center md:justify-start gap-3 text-[#0b1425]">
                   <p className="font-poppins text-[15.5px] font-semibold leading-relaxed">{row.avolve}</p>
